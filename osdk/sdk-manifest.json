@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-473-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4730",
+  "ontologySha256": "0cd6b09745ad2d234dd19e7a41dfb734108b20577dd973d6b4b93db3188bad5f",
+  "ontologyMetadataSha256": "51e1559e683ee200c7eaf753773ac2730452fd24fac03f2b370908cad51e8ed2",
+  "sdkTreeSha256": "9c48c65d204e5d3f488050ef1cb67ccc3098f1a2babec311acc9aa45e5b39b70",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fed9cf32e4d38cd59a7041b72f87ce0d95a7448a647254a1623ebc5184171f9b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "41e96094a03fa61eb610132ab39a3994975295dac65a8bf7dd9e3fc0df1433df"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c39701c877644f5ba66c25f5c2494a8a11a056de8ade544083b3e6def920407d"
+    },
+    {
+      "path": "sdk/ontology/actions/conductRegulatoryAssessment.ts",
+      "sha256": "adfb503d48196f1f9aa44169c589f896934cf8798c175a1790a6577682327cca"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceSafetyGovernorRule.ts",
+      "sha256": "2e8ae18a7069a10fb96402e714168c780f4be6ea7a0fa9737565876923efdfcf"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeSaleSettlement.ts",
+      "sha256": "e4c162a8aef4686003746e50fe06b9bc5dbe7fb6fcd396286925d96651dd3670"
+    },
+    {
+      "path": "sdk/ontology/actions/logFuelDispense.ts",
+      "sha256": "fe06563e2ee8749e74733342199f54572b6690e1028fe53de70ff0000bb71038"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFuelSaleIntake.ts",
+      "sha256": "90382f99f5e25154183a35bb0d526d5d39695eae82d6f71f61513a19f0768395"
+    },
+    {
+      "path": "sdk/ontology/actions/registerForecourtOperator.ts",
+      "sha256": "23c146d5bc934c11b6980ae6a26bbca029ac7c4798f2b5a2154c06130a2bae75"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3a6ba1795d1c658561a7bb393d2c8f8c431bb998f1a55c17fd09be926462d2c5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5e11db34a3bace49ac09d2e798ae2092f95f1907656bfca692721c86a50c186f"
+    },
+    {
+      "path": "sdk/ontology/objects/DispenseRecord.ts",
+      "sha256": "ace30021d339db9b5674a737fe2e2bb8b8ff25787c16a297e7ce19bc69380e4b"
+    },
+    {
+      "path": "sdk/ontology/objects/ForecourtOperator.ts",
+      "sha256": "355211b76b0ca36649c22bfe85a9c8bc480dda7a89f7fc1aac684947498d026f"
+    },
+    {
+      "path": "sdk/ontology/objects/FuelSaleIntake.ts",
+      "sha256": "8cae7fb7797f9524ccc83cdd0822bd472c608f199080f3962c55bfcab41cc58d"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "d3ae3b4f1b71a351d2385bc144af1b091b830a7052d052e66f34320886598c0d"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyGovernor.ts",
+      "sha256": "4b93abda56ff07a9314531c15ee3f4d54c59d628a93fbe39207538f740160861"
+    },
+    {
+      "path": "sdk/ontology/objects/SaleSettlement.ts",
+      "sha256": "d24369fa9da508219fb16962419caf4af375818234e414c47abc8785a3b86fe4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

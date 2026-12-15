@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4730
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.forecourtfuelretail.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4730")
+  (:iri-base "https://itonami.cloud/ns/forecourt-fuel-retail#")
+
+  (class :forecourt-fuel-retail/FuelSaleIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:forecourt-fuel-retail/DomainGovernedArtifact])
+    (:primary-key :forecourt-fuel-retail/intakeId)
+    (:required [:forecourt-fuel-retail/intakeId :forecourt-fuel-retail/fuelType :forecourt-fuel-retail/requestedVolumeLitres :forecourt-fuel-retail/intakeTimestamp :forecourt-fuel-retail/operatorId])
+    (:invariant "Every DispenseRecord must be linked to a RegulatoryAssessment with metrologyCompliant=true and fireSafetyScore >= threshold before settlemen")
+    (:meaning "Enforces that no fuel dispense proceeds without a valid regulatory assessment for the applicable jurisdiction."))
+
+  (class :forecourt-fuel-retail/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:forecourt-fuel-retail/DomainGovernedArtifact])
+    (:primary-key :forecourt-fuel-retail/assessmentId)
+    (:required [:forecourt-fuel-retail/assessmentId :forecourt-fuel-retail/jurisdictionCode :forecourt-fuel-retail/metrologyCompliant :forecourt-fuel-retail/fireSafetyScore :forecourt-fuel-retail/vaporRecoveryStatus :forecourt-fuel-retail/assessmentTimestamp :forecourt-fuel-retail/intakeId :forecourt-fuel-retail/governorId])
+    (:invariant "The absolute difference between requestedVolumeLitres and meteredVolumeLitres must not exceed the jurisdictional tolerance band defined in R")
+    (:meaning "Guarantees that the metered volume dispensed falls within legally acceptable tolerance bands."))
+
+  (class :forecourt-fuel-retail/DispenseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:forecourt-fuel-retail/DomainGovernedArtifact])
+    (:primary-key :forecourt-fuel-retail/dispenseId)
+    (:required [:forecourt-fuel-retail/dispenseId :forecourt-fuel-retail/meteredVolumeLitres :forecourt-fuel-retail/unitPricePerLitre :forecourt-fuel-retail/totalAmount :forecourt-fuel-retail/dispenseTimestamp :forecourt-fuel-retail/pumpId :forecourt-fuel-retail/intakeId])
+    (:invariant "No DispenseRecord may be created if the associated RegulatoryAssessment has vaporRecoveryStatus other than 'operational'.")
+    (:meaning "Ensures vapor-recovery systems are operational during all fueling operations."))
+
+  (class :forecourt-fuel-retail/SaleSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:forecourt-fuel-retail/DomainGovernedArtifact])
+    (:primary-key :forecourt-fuel-retail/settlementId)
+    (:required [:forecourt-fuel-retail/settlementId :forecourt-fuel-retail/paymentMethod :forecourt-fuel-retail/settlementAmount :forecourt-fuel-retail/settlementTimestamp :forecourt-fuel-retail/receiptIssued :forecourt-fuel-retail/dispenseId])
+    (:invariant "Every FuelSaleIntake must be linked to a ForecourtOperator whose activeStatus=true and licenseNumber is non-empty.")
+    (:meaning "Validates that only licensed operators can initiate fuel sale transactions."))
+
+  (class :forecourt-fuel-retail/ForecourtOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:forecourt-fuel-retail/DomainGovernedArtifact])
+    (:primary-key :forecourt-fuel-retail/operatorId)
+    (:required [:forecourt-fuel-retail/operatorId :forecourt-fuel-retail/operatorName :forecourt-fuel-retail/licenseNumber :forecourt-fuel-retail/registrationTimestamp :forecourt-fuel-retail/activeStatus])
+    (:invariant "Every DispenseRecord must have exactly one linked SaleSettlement with settlementAmount equal to totalAmount within rounding tolerance.")
+    (:meaning "Ensures that every dispense is fully settled before the transaction lifecycle closes."))
+
+  (class :forecourt-fuel-retail/SafetyGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:forecourt-fuel-retail/DomainGovernedArtifact])
+    (:primary-key :forecourt-fuel-retail/governorId)
+    (:required [:forecourt-fuel-retail/governorId :forecourt-fuel-retail/governorName :forecourt-fuel-retail/enforcementLevel :forecourt-fuel-retail/lastEnforcementTimestamp :forecourt-fuel-retail/violationCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Governor entity that enforces forecourt safety rules and regulatory constraints across transactions."))
+
+  (relation :forecourt-fuel-retail/intakeAssessedBy
+    (:from :forecourt-fuel-retail/FuelSaleIntake)
+    (:to :forecourt-fuel-retail/RegulatoryAssessment)
+    (:foreign-key :forecourt-fuel-retail/intakeId))
+
+  (relation :forecourt-fuel-retail/intakeDispensedVia
+    (:from :forecourt-fuel-retail/FuelSaleIntake)
+    (:to :forecourt-fuel-retail/DispenseRecord)
+    (:foreign-key :forecourt-fuel-retail/intakeId))
+
+  (relation :forecourt-fuel-retail/dispenseSettledBy
+    (:from :forecourt-fuel-retail/DispenseRecord)
+    (:to :forecourt-fuel-retail/SaleSettlement)
+    (:foreign-key :forecourt-fuel-retail/dispenseId))
+
+  (relation :forecourt-fuel-retail/operatorManagesIntake
+    (:from :forecourt-fuel-retail/ForecourtOperator)
+    (:to :forecourt-fuel-retail/FuelSaleIntake)
+    (:foreign-key :forecourt-fuel-retail/operatorId))
+
+  (relation :forecourt-fuel-retail/governorEnforcesAssessment
+    (:from :forecourt-fuel-retail/SafetyGovernor)
+    (:to :forecourt-fuel-retail/RegulatoryAssessment)
+    (:foreign-key :forecourt-fuel-retail/governorId))
+
+  (action :forecourt-fuel-retail/record-fuel-sale-intake
+    (:target :forecourt-fuel-retail/FuelSaleIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new fuel sale intake record capturing the customer's fuel request and fuel type."))
+
+  (action :forecourt-fuel-retail/conduct-regulatory-assessment
+    (:target :forecourt-fuel-retail/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Performs a per-jurisdiction legal-metrology, fire-safety, and vapor-recovery assessment for a forecourt transaction."))
+
+  (action :forecourt-fuel-retail/log-fuel-dispense
+    (:target :forecourt-fuel-retail/DispenseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the metered volume and price calculation for fuel dispensed through the pump."))
+
+  (action :forecourt-fuel-retail/finalize-sale-settlement
+    (:target :forecourt-fuel-retail/SaleSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes the retail sale settlement including payment processing and receipt issuance."))
+
+  (action :forecourt-fuel-retail/register-forecourt-operator
+    (:target :forecourt-fuel-retail/ForecourtOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new community operator entity with regulatory license information."))
+
+  (action :forecourt-fuel-retail/enforce-safety-governor-rule
+    (:target :forecourt-fuel-retail/SafetyGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies a safety enforcement rule through the governor, checking regulatory compliance constraints."))
+
+)

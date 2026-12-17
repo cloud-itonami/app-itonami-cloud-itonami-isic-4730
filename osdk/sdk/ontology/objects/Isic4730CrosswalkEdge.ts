@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FuelSaleIntake } from './FuelSaleIntake.js';
-import type { SaleSettlement } from './SaleSettlement.js';
+import type { Isic4730ConceptNode } from './Isic4730ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DispenseRecord {
+export namespace Isic4730CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dispenseId'
-    | 'dispenseTimestamp'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'meteredVolumeLitres'
-    | 'pumpId'
-    | 'totalAmount'
-    | 'unitPricePerLitre'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly intake: $SingleLinkAccessor<FuelSaleIntake>;
-    readonly settlements: SaleSettlement.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4730ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,15 +58,9 @@ export namespace DispenseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DispenseId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dispenseId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispenseTimestamp'
-     */
-    readonly dispenseTimestamp: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace DispenseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'MappingRelation'
      */
-    readonly intakeId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeteredVolumeLitres'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly meteredVolumeLitres: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PumpId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pumpId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalAmount'
+     *   display name: 'TargetConceptCode'
      */
-    readonly totalAmount: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitPricePerLitre'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly unitPricePerLitre: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace DispenseRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DispenseRecord, DispenseRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4730CrosswalkEdge, Isic4730CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DispenseRecord.Props = keyof DispenseRecord.Props,
-  > = $Osdk.Instance<DispenseRecord, OPTIONS, K>;
+    K extends keyof Isic4730CrosswalkEdge.Props = keyof Isic4730CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4730CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DispenseRecord.Props = keyof DispenseRecord.Props,
+    K extends keyof Isic4730CrosswalkEdge.Props = keyof Isic4730CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DispenseRecord extends $ObjectTypeDefinition {
+export interface Isic4730CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DispenseRecord';
-  primaryKeyApiName: 'dispenseId';
+  apiName: 'Isic4730CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DispenseRecord.ObjectSet;
-    props: DispenseRecord.Props;
-    linksType: DispenseRecord.Links;
-    strictProps: DispenseRecord.StrictProps;
-    requiredProps: 'dispenseId';
-    apiName: 'DispenseRecord';
-    description: 'Record of fuel dispensed through the pump, including metered volume and price calculation.';
-    displayName: 'Dispense Record';
+    objectSet: Isic4730CrosswalkEdge.ObjectSet;
+    props: Isic4730CrosswalkEdge.Props;
+    linksType: Isic4730CrosswalkEdge.Links;
+    strictProps: Isic4730CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4730CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4730 concepts to external registries.';
+    displayName: 'ISIC-4730 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,30 @@ export interface DispenseRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intake: $ObjectMetadata.Link<FuelSaleIntake, false>;
-      settlements: $ObjectMetadata.Link<SaleSettlement, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4730ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'dispenseId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,15 +193,9 @@ export interface DispenseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispenseId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dispenseId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispenseTimestamp'
-       */
-      dispenseTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface DispenseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'MappingRelation'
        */
-      intakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeteredVolumeLitres'
+       *   display name: 'OntologyVerificationState'
        */
-      meteredVolumeLitres: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PumpId'
+       *   display name: 'RepositoryAnchorId'
        */
-      pumpId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAmount'
+       *   display name: 'TargetConceptCode'
        */
-      totalAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitPricePerLitre'
+       *   display name: 'TargetSchemeCode'
        */
-      unitPricePerLitre: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface DispenseRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DispenseRecord';
+    rid: 'ri.Isic4730CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'dispenseId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DispenseRecord = {
+export const Isic4730CrosswalkEdge = {
   type: 'object',
-  apiName: 'DispenseRecord',
+  apiName: 'Isic4730CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'dispenseId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DispenseRecord',
+    rid: 'ri.Isic4730CrosswalkEdge',
   },
-} satisfies DispenseRecord & { internalDoNotUseMetadata: { rid: string } } as DispenseRecord;
+} satisfies Isic4730CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4730CrosswalkEdge;

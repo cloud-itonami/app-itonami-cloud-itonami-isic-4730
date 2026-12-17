@@ -8,26 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logFuelDispense {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    dispenseId: {
-      displayName: 'DispenseId';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    dispenseTimestamp: {
-      displayName: 'DispenseTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,35 +53,35 @@ export namespace logFuelDispense {
       nullable: false;
       type: 'string';
     };
-    intakeId: {
-      displayName: 'IntakeId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    meteredVolumeLitres: {
-      displayName: 'MeteredVolumeLitres';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    pumpId: {
-      displayName: 'PumpId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    totalAmount: {
-      displayName: 'TotalAmount';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
-    unitPricePerLitre: {
-      displayName: 'UnitPricePerLitre';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,14 +98,16 @@ export namespace logFuelDispense {
   };
 
   /**
-   * Records the metered volume and price calculation for fuel dispensed through the pump.
+   * Record a verified crosswalk edge from ISIC-4730.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dispenseId: ActionParam.PrimitiveType<'string'>;
-
-    readonly dispenseTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +115,15 @@ export namespace logFuelDispense {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly intakeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly meteredVolumeLitres: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pumpId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalAmount: ActionParam.PrimitiveType<'double'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly unitPricePerLitre: ActionParam.PrimitiveType<'double'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace logFuelDispense {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the metered volume and price calculation for fuel dispensed through the pump.
+     * Record a verified crosswalk edge from ISIC-4730.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logFuelDispense.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logFuelDispense.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records the metered volume and price calculation for fuel dispensed through the pump.
+ * Record a verified crosswalk edge from ISIC-4730.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} dispenseId
- * @param {ActionParam.PrimitiveType<"timestamp">} [dispenseTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [intakeId]
- * @param {ActionParam.PrimitiveType<"double">} meteredVolumeLitres
- * @param {ActionParam.PrimitiveType<"string">} [pumpId]
- * @param {ActionParam.PrimitiveType<"double">} totalAmount
- * @param {ActionParam.PrimitiveType<"double">} unitPricePerLitre
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logFuelDispense extends ActionDefinition<logFuelDispense.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logFuelDispense';
-    description: 'Records the metered volume and price calculation for fuel dispensed through the pump.';
-    displayName: 'Log Fuel Dispense';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-4730.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      DispenseRecord: {
+      Isic4730CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: logFuelDispense.ParamsDefinition;
-    rid: 'ri.action.log-fuel-dispense';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-fuel-dispense';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: logFuelDispense.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'logFuelDispense';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'log-fuel-dispense';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logFuelDispense: logFuelDispense = {
-  apiName: 'logFuelDispense',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'log-fuel-dispense',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryAssessment } from './RegulatoryAssessment.js';
-import type { DispenseRecord } from './DispenseRecord.js';
-import type { ForecourtOperator } from './ForecourtOperator.js';
+import type { Isic4730SchemeEntry } from './Isic4730SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FuelSaleIntake {
+export namespace Isic4730Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fuelType'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'intakeTimestamp'
-    | 'operatorId'
-    | 'requestedVolumeLitres'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessments: RegulatoryAssessment.ObjectSet;
-    readonly dispenseRecords: DispenseRecord.ObjectSet;
-    readonly operator: $SingleLinkAccessor<ForecourtOperator>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4730SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,39 +64,45 @@ export namespace FuelSaleIntake {
     /**
      *   property status: active
      *
-     *   display name: 'FuelType'
-     */
-    readonly fuelType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedVolumeLitres'
+     *   display name: 'RootCid'
      */
-    readonly requestedVolumeLitres: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,38 +115,44 @@ export namespace FuelSaleIntake {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FuelSaleIntake, FuelSaleIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4730Receipt, Isic4730Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FuelSaleIntake.Props = keyof FuelSaleIntake.Props,
-  > = $Osdk.Instance<FuelSaleIntake, OPTIONS, K>;
+    K extends keyof Isic4730Receipt.Props = keyof Isic4730Receipt.Props,
+  > = $Osdk.Instance<Isic4730Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FuelSaleIntake.Props = keyof FuelSaleIntake.Props,
+    K extends keyof Isic4730Receipt.Props = keyof Isic4730Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FuelSaleIntake extends $ObjectTypeDefinition {
+export interface Isic4730Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FuelSaleIntake';
-  primaryKeyApiName: 'intakeId';
+  apiName: 'Isic4730Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FuelSaleIntake.ObjectSet;
-    props: FuelSaleIntake.Props;
-    linksType: FuelSaleIntake.Links;
-    strictProps: FuelSaleIntake.StrictProps;
-    requiredProps: 'intakeId';
-    apiName: 'FuelSaleIntake';
-    description: 'Represents the initial fuel-sale intake record at the forecourt, capturing the transaction request and fuel type before dispense.';
-    displayName: 'Fuel Sale Intake';
+    objectSet: Isic4730Receipt.ObjectSet;
+    props: Isic4730Receipt.Props;
+    linksType: Isic4730Receipt.Links;
+    strictProps: Isic4730Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4730Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4730.';
+    displayName: 'ISIC-4730 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,20 +160,24 @@ export interface FuelSaleIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<RegulatoryAssessment, true>;
-      dispenseRecords: $ObjectMetadata.Link<DispenseRecord, true>;
-      operator: $ObjectMetadata.Link<ForecourtOperator, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4730SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'intakeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,39 +199,45 @@ export interface FuelSaleIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FuelType'
-       */
-      fuelType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'ReceiptId'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedVolumeLitres'
+       *   display name: 'RootCid'
        */
-      requestedVolumeLitres: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,22 +250,28 @@ export interface FuelSaleIntake extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FuelSaleIntake';
+    rid: 'ri.Isic4730Receipt';
     status: 'ACTIVE';
-    titleProperty: 'intakeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FuelSaleIntake = {
+export const Isic4730Receipt = {
   type: 'object',
-  apiName: 'FuelSaleIntake',
+  apiName: 'Isic4730Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'intakeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FuelSaleIntake',
+    rid: 'ri.Isic4730Receipt',
   },
-} satisfies FuelSaleIntake & { internalDoNotUseMetadata: { rid: string } } as FuelSaleIntake;
+} satisfies Isic4730Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4730Receipt;
